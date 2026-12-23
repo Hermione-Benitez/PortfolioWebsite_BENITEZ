@@ -696,6 +696,137 @@
             justify-content: center;
         }
     }
+
+    /* ===== LATEST LINKEDIN POST ===== */
+    .linkedin-section {
+        position: relative;
+        z-index: 6;
+        padding: 20px 20px 110px;
+        background: linear-gradient(180deg, rgba(6, 2, 15, 0.82), rgba(14, 5, 30, 0.9));
+        text-align: center;
+    }
+
+    .linkedin-post-shell {
+        max-width: 620px;
+        margin: 0 auto;
+    }
+
+    .linkedin-post-card {
+        padding: 18px;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        text-align: left;
+    }
+
+    .linkedin-post-topbar {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .linkedin-brand-icon {
+        width: 42px;
+        height: 42px;
+        flex-shrink: 0;
+        display: grid;
+        place-items: center;
+        border-radius: 12px;
+        color: #ffffff;
+        background: linear-gradient(135deg, #0a66c2, #7c3aed);
+        box-shadow: 0 8px 22px rgba(10, 102, 194, 0.35);
+    }
+
+    .linkedin-post-meta strong {
+        display: block;
+        font-family: var(--font-display);
+        font-size: 1rem;
+        color: #ffffff;
+    }
+
+    .linkedin-post-meta span {
+        font-size: 0.82rem;
+        color: var(--text-secondary);
+    }
+
+    .linkedin-live-badge {
+        margin-left: auto;
+        padding: 4px 11px;
+        border-radius: 999px;
+        background: rgba(10, 4, 24, 0.6);
+        border: 1px solid rgba(208, 170, 255, 0.35);
+        color: var(--orchid-glow);
+        font-size: 0.74rem;
+        font-weight: 700;
+        white-space: nowrap;
+    }
+
+    .linkedin-embed-frame {
+        position: relative;
+        border-radius: 18px;
+        padding: 8px;
+        background: linear-gradient(135deg, rgba(168, 85, 247, 0.4), rgba(224, 86, 253, 0.2));
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55), 0 0 36px rgba(168, 85, 247, 0.25);
+    }
+
+    .linkedin-embed-frame iframe {
+        display: block;
+        width: 100%;
+        height: 640px;
+        border: 0;
+        border-radius: 12px;
+        background: #ffffff;
+    }
+
+    .linkedin-embed-fallback {
+        min-height: 260px;
+        padding: 40px 24px;
+        border-radius: 12px;
+        background: rgba(8, 3, 18, 0.88);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        text-align: center;
+    }
+
+    .linkedin-embed-fallback h3 {
+        font-family: var(--font-display);
+        font-size: 1.15rem;
+        font-weight: 700;
+        color: #ffffff;
+        margin: 0;
+    }
+
+    .linkedin-embed-fallback p {
+        max-width: 380px;
+        font-size: 0.92rem;
+        line-height: 1.6;
+        color: var(--text-secondary);
+        margin: 0;
+    }
+
+    .linkedin-post-actions {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+    }
+
+    @@media (max-width: 600px) {
+        .linkedin-post-card {
+            padding: 14px;
+        }
+
+        .linkedin-embed-frame iframe {
+            height: 560px;
+        }
+
+        .linkedin-live-badge {
+            display: none;
+        }
+    }
 </style>
 }
 
@@ -996,8 +1127,89 @@
     </div>
 </section>
 
+<section class="linkedin-section" id="latest-linkedin-post">
+    <div class="section-header" data-reveal="up">
+        <span class="eyebrow-pill"><span class="eyebrow-dot"></span> Fresh from LinkedIn</span>
+        <h2 class="section-heading gradient-text mt-3">Latest LinkedIn Post</h2>
+        <p class="section-subtitle">A peek at what Hermione most recently shared with her professional network.</p>
+    </div>
+
+    <div class="linkedin-post-shell" data-reveal="up">
+        <!--
+            HOW TO UPDATE: paste the link of your newest LinkedIn post into data-linkedin-post below.
+            Accepted formats: the post URL (…/posts/…-activity-1234…), a …/feed/update/urn:li:activity:1234 URL,
+            or the "Embed this post" code/URL (urn:li:share:1234 or urn:li:ugcPost:1234).
+        -->
+        <article class="glass-card linkedin-post-card" data-spotlight
+                 data-linkedin-post="">
+            <div class="linkedin-post-topbar">
+                <span class="linkedin-brand-icon" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.064 2.064 0 1 1 0-4.128 2.064 2.064 0 0 1 0 4.128zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"></path>
+                    </svg>
+                </span>
+                <div class="linkedin-post-meta">
+                    <strong>Hermione Benitez</strong>
+                    <span>Posted on LinkedIn</span>
+                </div>
+                <span class="linkedin-live-badge">Latest Post</span>
+            </div>
+
+            <div class="linkedin-embed-frame" data-linkedin-embed>
+                <div class="linkedin-embed-fallback">
+                    <h3>See her latest update on LinkedIn</h3>
+                    <p>Catch Hermione’s newest post, projects, and milestones directly on her LinkedIn profile.</p>
+                </div>
+            </div>
+
+            <div class="linkedin-post-actions">
+                <a class="btn-glow" data-linkedin-link href="https://www.linkedin.com/in/hermione-benitez-934335334/recent-activity/all/" target="_blank" rel="noopener noreferrer">
+                    View on LinkedIn
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M7 17L17 7M8 7h9v9"></path>
+                    </svg>
+                </a>
+                <a class="btn-glass" href="https://www.linkedin.com/in/hermione-benitez-934335334/" target="_blank" rel="noopener noreferrer">
+                    Connect with Her
+                </a>
+            </div>
+        </article>
+    </div>
+</section>
+
 @section Scripts {
 <script>
+    (() => {
+        const card = document.querySelector('[data-linkedin-post]');
+        if (!card) return;
+
+        const raw = (card.getAttribute('data-linkedin-post') || '').trim();
+        const frameHost = card.querySelector('[data-linkedin-embed]');
+        const postLink = card.querySelector('[data-linkedin-link]');
+        if (!raw || !frameHost) return;
+
+        const match =
+            raw.match(/urn(?::|%3A)li(?::|%3A)(activity|share|ugcPost)(?::|%3A)(\d+)/i) ||
+            raw.match(/(activity|share|ugcPost)-(\d{10,})/i);
+        if (!match) return;
+
+        const kind = match[1].toLowerCase() === 'ugcpost' ? 'ugcPost' : match[1].toLowerCase();
+        const urn = `urn:li:${kind}:${match[2]}`;
+
+        const iframe = document.createElement('iframe');
+        iframe.src = `https://www.linkedin.com/embed/feed/update/${urn}`;
+        iframe.title = 'Latest LinkedIn post by Hermione Benitez';
+        iframe.loading = 'lazy';
+        iframe.allowFullscreen = true;
+        frameHost.replaceChildren(iframe);
+
+        if (postLink) {
+            const isPostUrl = /^https?:\/\//i.test(raw) && !raw.includes('/embed/');
+            postLink.href = isPostUrl ? raw : `https://www.linkedin.com/feed/update/${urn}/`;
+            postLink.firstChild.textContent = 'View Post on LinkedIn ';
+        }
+    })();
+
     (() => {
         const bg = document.getElementById('bg');
         const hermisolo = document.getElementById('hermisolo');
