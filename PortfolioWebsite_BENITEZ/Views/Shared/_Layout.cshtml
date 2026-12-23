@@ -122,7 +122,13 @@
 
         <div class="footer-bottom">
             <span>&copy; 2025 Hermione B. Benitez. All Rights Reserved.</span>
-            <a asp-controller="Home" asp-action="Privacy">Privacy Policy</a>
+            <div class="footer-bottom-meta">
+                <span class="visitor-counter" data-visitor-counter aria-live="polite" title="Total site visits">
+                    <span class="visitor-counter-dot" aria-hidden="true"></span>
+                    <span>Visits: <strong data-visitor-count>—</strong></span>
+                </span>
+                <a asp-controller="Home" asp-action="Privacy">Privacy Policy</a>
+            </div>
         </div>
     </footer>
 

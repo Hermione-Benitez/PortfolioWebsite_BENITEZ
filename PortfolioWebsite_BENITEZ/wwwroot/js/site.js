@@ -351,6 +351,50 @@
     });
   }
 
+  function initVisitorCounter() {
+    const host = window.location.hostname;
+    if (host && host !== 'localhost' && host !== '127.0.0.1') {
+      const insights = document.createElement('script');
+      insights.defer = true;
+      insights.src = '/_vercel/insights/script.js';
+      document.head.appendChild(insights);
+    }
+
+    const counterEl = document.querySelector('[data-visitor-counter]');
+    const countEl = document.querySelector('[data-visitor-count]');
+    if (!counterEl || !countEl) return;
+
+    const sessionKey = 'hb_portfolio_visit_counted';
+    let alreadyCounted = false;
+    try {
+      alreadyCounted = window.sessionStorage.getItem(sessionKey) === '1';
+    } catch (_) {
+      alreadyCounted = false;
+    }
+
+    const endpoint = alreadyCounted
+      ? 'https://abacus.jasoncameron.dev/get/hermione-benitez-portfolio/visits'
+      : 'https://abacus.jasoncameron.dev/hit/hermione-benitez-portfolio/visits';
+
+    fetch(endpoint)
+      .then((res) => (res.ok ? res.json() : Promise.reject(new Error('HTTP ' + res.status))))
+      .then((data) => {
+        if (typeof data.value !== 'number') {
+          counterEl.hidden = true;
+          return;
+        }
+        countEl.textContent = data.value.toLocaleString();
+        if (!alreadyCounted) {
+          try {
+            window.sessionStorage.setItem(sessionKey, '1');
+          } catch (_) {}
+        }
+      })
+      .catch(() => {
+        counterEl.hidden = true;
+      });
+  }
+
   document.addEventListener('DOMContentLoaded', () => {
     initScrollChrome();
     initActiveNav();
@@ -359,5 +403,6 @@
     initSpotlightCards();
     initCopyButtons();
     initLightbox();
+    initVisitorCounter();
   });
 })();
