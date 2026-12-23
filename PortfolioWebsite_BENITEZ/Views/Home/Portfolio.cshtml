@@ -1,6 +1,6 @@
 @{
     ViewData["Title"] = "Portfolio";
-    ViewData["Description"] = "Graphic design portfolio of Hermione Benitez: commissioned book covers and publication materials.";
+    ViewData["Description"] = "Portfolio of Hermione Benitez: commissioned book covers, publication materials, and web and app projects.";
 }
 
 @section Styles {
@@ -263,6 +263,201 @@
         gap: 12px;
     }
 
+    /* ===== WEB & APP PROJECTS ===== */
+    .projects-jump {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin-top: 16px;
+        color: var(--orchid-glow);
+        font-size: 0.9rem;
+        font-weight: 600;
+        text-decoration: none;
+        transition: color 0.2s ease, transform 0.2s ease;
+    }
+
+    .projects-jump:hover {
+        color: #ffffff;
+        transform: translateY(2px);
+    }
+
+    .projects-section {
+        scroll-margin-top: 100px;
+    }
+
+    .projects-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 28px;
+    }
+
+    .project-card {
+        display: flex;
+        flex-direction: column;
+        padding: 16px;
+        text-align: left;
+    }
+
+    .project-browser {
+        display: block;
+        border-radius: 16px;
+        overflow: hidden;
+        border: 1px solid rgba(208, 170, 255, 0.22);
+        background: #0c0519;
+        box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5);
+        text-decoration: none;
+    }
+
+    .project-browser-bar {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 14px;
+        background: rgba(24, 10, 46, 0.95);
+        border-bottom: 1px solid rgba(208, 170, 255, 0.14);
+    }
+
+    .project-browser-dots {
+        display: flex;
+        gap: 6px;
+        flex-shrink: 0;
+    }
+
+    .project-browser-dots span {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: rgba(208, 170, 255, 0.35);
+    }
+
+    .project-browser-dots span:first-child { background: #ff5f57; }
+    .project-browser-dots span:nth-child(2) { background: #febc2e; }
+    .project-browser-dots span:nth-child(3) { background: #28c840; }
+
+    .project-browser-url {
+        flex: 1;
+        min-width: 0;
+        padding: 4px 12px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.06);
+        color: var(--text-secondary);
+        font-size: 0.76rem;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .project-browser-view {
+        position: relative;
+        aspect-ratio: 16 / 10;
+        overflow: hidden;
+    }
+
+    .project-browser-view img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: top center;
+        display: block;
+        transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .project-card:hover .project-browser-view img {
+        transform: scale(1.04);
+    }
+
+    .project-body {
+        padding: 20px 8px 6px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        flex-grow: 1;
+    }
+
+    .project-role {
+        align-self: flex-start;
+        padding: 4px 12px;
+        border-radius: 999px;
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        color: #ffffff;
+        background: linear-gradient(135deg, #7b2cbf, #d946ef);
+        box-shadow: 0 6px 18px rgba(168, 85, 247, 0.35);
+    }
+
+    .project-role--collab {
+        color: var(--orchid-glow);
+        background: rgba(168, 85, 247, 0.16);
+        border: 1px solid rgba(208, 170, 255, 0.32);
+        box-shadow: none;
+    }
+
+    .project-body h3 {
+        font-family: var(--font-display);
+        font-size: 1.35rem;
+        font-weight: 800;
+        color: #ffffff;
+        margin: 0;
+        line-height: 1.3;
+    }
+
+    .project-kicker {
+        color: var(--magenta-flare);
+        font-size: 0.86rem;
+        font-weight: 600;
+        margin: -4px 0 0;
+    }
+
+    .project-body p {
+        color: var(--text-secondary);
+        font-size: 0.92rem;
+        line-height: 1.65;
+        margin: 0;
+    }
+
+    .project-chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 4px 0 8px;
+    }
+
+    .project-chip {
+        padding: 5px 12px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(208, 170, 255, 0.22);
+        color: #e9d5ff;
+        font-size: 0.8rem;
+        font-weight: 600;
+    }
+
+    .project-actions {
+        margin-top: auto;
+        padding-top: 6px;
+    }
+
+    @@media (max-width: 900px) {
+        .projects-grid {
+            grid-template-columns: 1fr;
+            max-width: 640px;
+            margin: 0 auto;
+        }
+    }
+
+    @@media (max-width: 600px) {
+        .project-card {
+            padding: 12px;
+        }
+
+        .project-actions .btn-glow {
+            width: 100%;
+            justify-content: center;
+        }
+    }
+
     @@media (max-width: 600px) {
         .filter-bar {
             border-radius: 22px;
@@ -306,6 +501,15 @@
             <button type="button" class="filter-btn is-active" data-filter="all" role="tab" aria-selected="true">All Works (13)</button>
             <button type="button" class="filter-btn" data-filter="covers" role="tab" aria-selected="false">Book Covers (5)</button>
             <button type="button" class="filter-btn" data-filter="pubmats" role="tab" aria-selected="false">Publication Materials (8)</button>
+        </div>
+
+        <div>
+            <a class="projects-jump" href="#web-app-projects">
+                Jump to Web &amp; App Projects (2)
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 5v14M5 12l7 7 7-7"></path>
+                </svg>
+            </a>
         </div>
     </div>
 </section>
@@ -651,6 +855,82 @@
             <a href="https://www.facebook.com/MUSAPUPQUEZONCITY" target="_blank" rel="noopener noreferrer" class="btn-glass">MUSA PUP QC</a>
             <a href="https://www.facebook.com/CommITSPUPQC" target="_blank" rel="noopener noreferrer" class="btn-glass">PUP QC COMMITS</a>
         </div>
+    </div>
+</section>
+
+<section class="gallery-section projects-section" id="web-app-projects">
+    <div class="gallery-section-header" data-reveal="up">
+        <div>
+            <span class="eyebrow-pill"><span class="eyebrow-dot"></span> Built &amp; Shipped</span>
+            <h2 class="gradient-text">Web &amp; App Projects</h2>
+        </div>
+        <span class="gallery-count-pill">2 Live Projects</span>
+    </div>
+
+    <div class="projects-grid">
+        <article class="glass-card project-card" data-spotlight data-reveal="up" data-delay="0">
+            <a class="project-browser" href="https://mindhavenapp-nu.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Open MindHaven live site">
+                <span class="project-browser-bar" aria-hidden="true">
+                    <span class="project-browser-dots"><span></span><span></span><span></span></span>
+                    <span class="project-browser-url">mindhavenapp-nu.vercel.app</span>
+                </span>
+                <span class="project-browser-view">
+                    <img src="~/images/projects/mindhaven.webp" alt="MindHaven website homepage preview" loading="lazy" width="1440" height="900" />
+                </span>
+            </a>
+            <div class="project-body">
+                <span class="project-role">Created by Hermione</span>
+                <h3>MindHaven</h3>
+                <p class="project-kicker">Mental Health Companion &bull; Mobile App Showcase</p>
+                <p>A gentle, safe space to breathe. MindHaven brings together empathetic AI conversations, hands-free voice venting, guided coping exercises, private journaling, and one-tap crisis hotlines, presented with an interactive web prototype.</p>
+                <div class="project-chips">
+                    <span class="project-chip">Haven AI Chat</span>
+                    <span class="project-chip">Voice Venting</span>
+                    <span class="project-chip">Coping Toolkit</span>
+                    <span class="project-chip">Private Journaling</span>
+                </div>
+                <div class="project-actions">
+                    <a class="btn-glow" href="https://mindhavenapp-nu.vercel.app/" target="_blank" rel="noopener noreferrer">
+                        Visit Live Site
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M7 17L17 7M8 7h9v9"></path>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </article>
+
+        <article class="glass-card project-card" data-spotlight data-reveal="up" data-delay="100">
+            <a class="project-browser" href="https://agapai-web.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Open AGAPAI live site">
+                <span class="project-browser-bar" aria-hidden="true">
+                    <span class="project-browser-dots"><span></span><span></span><span></span></span>
+                    <span class="project-browser-url">agapai-web.vercel.app</span>
+                </span>
+                <span class="project-browser-view">
+                    <img src="~/images/projects/agapai.webp" alt="AGAPAI website homepage preview" loading="lazy" width="1440" height="900" />
+                </span>
+            </a>
+            <div class="project-body">
+                <span class="project-role project-role--collab">Collaborator</span>
+                <h3>AGAPAI</h3>
+                <p class="project-kicker">Offline-first Injury First Aid &bull; Philippines</p>
+                <p>A first-aid companion for every barangay. Take a photo of a wound, burn, or bruise and AGAPAI checks it right on the phone, asks a few simple questions, shows clear Do's and Don'ts, and points to the nearest help, even with no signal.</p>
+                <div class="project-chips">
+                    <span class="project-chip">Offline-first</span>
+                    <span class="project-chip">On-device AI</span>
+                    <span class="project-chip">Tagalog &amp; English</span>
+                    <span class="project-chip">Offline Maps</span>
+                </div>
+                <div class="project-actions">
+                    <a class="btn-glow" href="https://agapai-web.vercel.app/" target="_blank" rel="noopener noreferrer">
+                        Visit Live Site
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M7 17L17 7M8 7h9v9"></path>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </article>
     </div>
 </section>
 
