@@ -365,6 +365,7 @@ FodyWeavers.xsd
 # Vercel and static production build outputs
 dist/
 .vercel/
+*.tsbuildinfo
 
 # Local backups of unoptimized oversized source images
 assets-originals/

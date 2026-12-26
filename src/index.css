@@ -1,0 +1,314 @@
+@import "tailwindcss";
+
+:root {
+  --font-serif: 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
+  --font-display: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+  --font-pixel: 'Pixelify Sans', monospace;
+  --font-pixel-title: 'Press Start 2P', monospace;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Warm vintage studio palette (Light / Golden Hour mode) */
+  --wall-top: #f2cfa6;
+  --wall-mid: #dfa97d;
+  --wall-bottom: #c2835c;
+  --wood-light: #8b5a34;
+  --wood-mid: #6b4122;
+  --wood-dark: #472913;
+  --wood-trim: #9d683e;
+
+  --ink-primary: #2d1e17;
+  --ink-secondary: #5c4334;
+  --ink-muted: #7e6352;
+  --accent-lavender: #c4b5fd;
+  --accent-purple: #8b5cf6;
+  --accent-plum: #4c1d95;
+  --accent-soft: #ddd6fe;
+  --sage-green: #6b8462;
+  --sage-dark: #44593e;
+  --warm-gold: #f5b963;
+
+  --panel-bg: rgba(250, 243, 232, 0.92);
+  --panel-border: rgba(139, 90, 52, 0.22);
+  --panel-card: rgba(255, 251, 245, 0.78);
+  --nav-bg: rgba(48, 28, 36, 0.46);
+  --nav-border: rgba(216, 191, 255, 0.34);
+}
+
+.studio-dark {
+  --wall-top: #261b18;
+  --wall-mid: #1f1615;
+  --wall-bottom: #181010;
+  --wood-light: #4a2e1b;
+  --wood-mid: #382112;
+  --wood-dark: #23140b;
+  --wood-trim: #5c3a22;
+
+  --ink-primary: #f7efe6;
+  --ink-secondary: #d7c5b4;
+  --ink-muted: #a68f7e;
+  --accent-lavender: #c4b5fd;
+  --accent-purple: #a78bfa;
+  --accent-plum: #7c3aed;
+  --accent-soft: #4c1d95;
+
+  --panel-bg: rgba(28, 20, 26, 0.9);
+  --panel-border: rgba(196, 181, 253, 0.2);
+  --panel-card: rgba(41, 29, 38, 0.78);
+  --nav-bg: rgba(25, 17, 22, 0.68);
+  --nav-border: rgba(196, 181, 253, 0.16);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  font-family: var(--font-sans);
+  color: var(--ink-primary);
+  background-color: var(--wall-mid);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+.font-serif-display {
+  font-family: var(--font-serif);
+}
+
+.studio-3d-stage {
+  perspective: 1400px;
+  transform-style: preserve-3d;
+}
+
+/* Soft warm grainy / analog noise overlay for cozy tactile feel */
+.film-grain {
+  pointer-events: none;
+  background-image:
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n1'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.72' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='linear' slope='0.85'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n1)'/%3E%3C/svg%3E"),
+    radial-gradient(rgba(45, 30, 23, 0.22) 0.8px, transparent 0.8px);
+  background-size: 200px 200px, 3px 3px;
+  opacity: 0.56;
+  mix-blend-mode: soft-light;
+}
+
+/* Soft rough matte plaster wall texture */
+.plaster-texture {
+  pointer-events: none;
+  background-image:
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='p1'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.22' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p1)' opacity='0.42'/%3E%3C/svg%3E"),
+    radial-gradient(rgba(92, 46, 26, 0.12) 1.1px, transparent 1.1px),
+    radial-gradient(rgba(255, 240, 220, 0.14) 1.3px, transparent 1.3px);
+  background-size: 240px 240px, 11px 11px, 17px 17px;
+  background-position: 0 0, 0 0, 6px 8px;
+  opacity: 0.72;
+  mix-blend-mode: soft-light;
+}
+
+/* Warm wood grain texture */
+.wood-grain {
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(255, 232, 204, 0.07) 0px,
+    rgba(255, 232, 204, 0.07) 2px,
+    transparent 2px,
+    transparent 8px,
+    rgba(36, 16, 8, 0.14) 8px,
+    rgba(36, 16, 8, 0.14) 10px
+  );
+}
+
+/* Fairy light subtle twinkle & blink */
+@keyframes fairyGlow {
+  0%, 100% {
+    opacity: 0.95;
+    transform: scale(1);
+    filter: drop-shadow(0 0 8px rgba(255, 212, 130, 0.95));
+  }
+  28% {
+    opacity: 0.35;
+    transform: scale(0.96);
+    filter: drop-shadow(0 0 3px rgba(255, 190, 100, 0.4));
+  }
+  45% {
+    opacity: 1;
+    transform: scale(1.03);
+    filter: drop-shadow(0 0 12px rgba(255, 228, 160, 1));
+  }
+  72% {
+    opacity: 0.28;
+    transform: scale(0.95);
+    filter: drop-shadow(0 0 2px rgba(255, 180, 90, 0.35));
+  }
+  86% {
+    opacity: 0.98;
+    transform: scale(1.02);
+    filter: drop-shadow(0 0 10px rgba(255, 220, 145, 0.95));
+  }
+}
+
+.fairy-bulb {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: fairyGlow 3.2s ease-in-out infinite;
+}
+
+/* Soft 3D plant & leaf breeze sway */
+@keyframes vineSway {
+  0%, 100% {
+    transform: rotate(-1.5deg) translateX(0px);
+  }
+  50% {
+    transform: rotate(2.6deg) translateX(3px);
+  }
+}
+
+.vine-sway {
+  transform-box: fill-box;
+  transform-origin: top center;
+  animation: vineSway 5.2s ease-in-out infinite;
+}
+
+/* Rising warm steam from coffee mug */
+@keyframes coffeeSteam {
+  0% {
+    opacity: 0;
+    transform: translateY(6px) translateX(0px) scaleX(0.9);
+  }
+  25% {
+    opacity: 0.62;
+  }
+  65% {
+    opacity: 0.38;
+    transform: translateY(-14px) translateX(4px) scaleX(1.08);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-28px) translateX(-3px) scaleX(1.15);
+  }
+}
+
+.coffee-steam {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: coffeeSteam 3.8s ease-in-out infinite;
+}
+
+/* Sheer window curtain billowing gently in the breeze */
+@keyframes curtainBreeze {
+  0%, 100% {
+    transform: skewX(0deg) scaleX(1) translateX(0px);
+  }
+  45% {
+    transform: skewX(3.5deg) scaleX(1.06) translateX(4px);
+  }
+  75% {
+    transform: skewX(1.4deg) scaleX(1.02) translateX(1.5px);
+  }
+}
+
+.curtain-breeze {
+  transform-origin: top left;
+  animation: curtainBreeze 6s ease-in-out infinite;
+}
+
+/* Volumetric sunset sun rays gentle shimmer */
+@keyframes sunrayShimmer {
+  0%, 100% {
+    opacity: 0.85;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.sunray-shimmer {
+  animation: sunrayShimmer 7s ease-in-out infinite;
+}
+
+/* Gentle breeze streaks entering from the window */
+@keyframes windRibbon {
+  0% {
+    opacity: 0;
+    transform: translateX(-18px) translateY(-4px);
+  }
+  30% {
+    opacity: 0.36;
+  }
+  70% {
+    opacity: 0.28;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(90px) translateY(14px);
+  }
+}
+
+.wind-ribbon {
+  animation: windRibbon 7.5s ease-in-out infinite;
+}
+
+/* Floating golden dust motes in the sunbeams */
+@keyframes dustFloat {
+  0%, 100% {
+    opacity: 0.25;
+    transform: translate(0px, 0px) scale(0.9);
+  }
+  50% {
+    opacity: 0.85;
+    transform: translate(14px, -10px) scale(1.15);
+  }
+}
+
+.dust-mote {
+  animation: dustFloat 6.5s ease-in-out infinite;
+}
+
+/* Soft pulsing purple interaction indicator */
+@keyframes sparklePulse {
+  0%, 100% {
+    opacity: 0.72;
+    transform: scale(0.94);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+}
+
+.sparkle-indicator {
+  animation: sparklePulse 2.6s ease-in-out infinite;
+}
+
+/* Gentle 3D float for expanded centerpiece */
+@keyframes crtBlink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0.35; }
+}
+
+.crt-cursor {
+  animation: crtBlink 1.3s ease-in-out infinite;
+}
+
+/* Custom subtle scrollbar for expanded information panel */
+.studio-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.studio-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.studio-scroll::-webkit-scrollbar-thumb {
+  background: rgba(139, 92, 246, 0.35);
+  border-radius: 999px;
+}
+
+.studio-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(139, 92, 246, 0.58);
+}
