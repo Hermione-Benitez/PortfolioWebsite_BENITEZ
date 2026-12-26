@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { WallObjectConfig } from '../types/portfolio';
 import { WallObject } from './WallObject';
@@ -23,6 +23,16 @@ export const GalleryWall: React.FC<GalleryWallProps> = ({
   onSelectObject,
 }) => {
   const isExpanded = Boolean(selectedObject);
+  const [isMugFront, setIsMugFront] = useState(false);
+  const mugFrontTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (mugFrontTimerRef.current !== null) {
+        window.clearTimeout(mugFrontTimerRef.current);
+      }
+    };
+  }, []);
 
   return (
     <motion.main
@@ -366,12 +376,12 @@ export const GalleryWall: React.FC<GalleryWallProps> = ({
         </svg>
 
         {/* 8. Interactive Stylized 3D Wall Objects */}
-        <div className="studio-3d-stage relative z-20 h-full w-full">
+        <div className="relative h-full w-full">
           {/* Aspect-locked Wooden Bookshelf + 4 Books sitting flush on the plank */}
-          <div className="absolute left-[4%] top-[62.5%] z-20 w-[48%] sm:left-[33%] sm:top-[29.5%] sm:w-[27.5%] aspect-[384/196]">
+          <div className="absolute left-[4%] top-[62.5%] w-[48%] sm:left-[33%] sm:top-[29.5%] sm:w-[27.5%] aspect-[384/196]">
             <svg
               viewBox="0 0 384 196"
-              className="pointer-events-none absolute inset-0 h-full w-full drop-shadow-[6px_12px_16px_rgba(32,14,10,0.4)]"
+              className="pointer-events-none absolute inset-0 z-20 h-full w-full drop-shadow-[6px_12px_16px_rgba(32,14,10,0.4)]"
               aria-hidden="true"
             >
               <defs>
@@ -430,7 +440,7 @@ export const GalleryWall: React.FC<GalleryWallProps> = ({
         </div>
 
         {/* 9. Cozy Stylized 3D Foreground Elements */}
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 sm:z-30 h-[10%] sm:h-[15%]" aria-hidden="true">
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 sm:z-[35] h-[10%] sm:h-[15%]" aria-hidden="true">
           {/* 3D Foreground desk edge */}
           <div
             className="wood-grain absolute inset-x-0 bottom-0 h-[55%] sm:h-[34%] border-t-2 border-[#c88d5e]/70 shadow-[0_-4px_16px_rgba(20,10,5,0.3)]"
@@ -450,29 +460,9 @@ export const GalleryWall: React.FC<GalleryWallProps> = ({
             <rect x="14" y="28" width="98" height="15" rx="5" fill="#8b5a3c" />
           </svg>
 
-          {/* Bottom-center rounded 3D cream mug with purple butterfly & rising steam */}
-          <svg
-            viewBox="0 -32 90 122"
-            className="absolute left-[90%] bottom-[5%] w-[9%] sm:left-[43.5%] sm:bottom-[4%] sm:w-[5.5%] overflow-visible drop-shadow-[0_10px_14px_rgba(20,10,5,0.4)]"
-          >
-            {/* Moving Coffee Steam Wisps */}
-            <g fill="none" stroke={isDarkMode ? 'rgba(255, 240, 224, 0.55)' : 'rgba(255, 248, 238, 0.72)'} strokeWidth="2.4" strokeLinecap="round">
-              <path d="M 31 14 Q 26 2 33 -8 T 29 -26" className="coffee-steam" />
-              <path d="M 41 15 Q 47 0 39 -12 T 44 -30" className="coffee-steam" style={{ animationDelay: '1.2s' }} />
-              <path d="M 51 14 Q 46 3 53 -7 T 49 -24" className="coffee-steam" style={{ animationDelay: '2.3s' }} />
-            </g>
-
-            <path d="M 62 34 C 78 34, 78 62, 62 62" fill="none" stroke="#e6d5c1" strokeWidth="7" strokeLinecap="round" />
-            <rect x="18" y="22" width="46" height="54" rx="10" fill="#f3e5d2" />
-            <ellipse cx="41" cy="22" rx="23" ry="5" fill="#d9c3a9" />
-            <ellipse cx="41" cy="22" rx="18" ry="3.2" fill="#5c3621" opacity="0.85" />
-            <path d="M 41 48 C 33 40, 29 49, 36 52 C 30 55, 34 62, 41 54 Z" fill="#7c3aed" />
-            <path d="M 41 48 C 49 40, 53 49, 46 52 C 52 55, 48 62, 41 54 Z" fill="#8b5cf6" />
-          </svg>
-
           {/* Bottom-center-right rounded 3D purple chair back */}
           <div
-            className="hidden sm:block absolute left-[52.5%] -bottom-[5%] h-[78%] w-[25%] rounded-t-[48%] shadow-[0_-8px_24px_rgba(28,12,38,0.38),inset_0_8px_16px_rgba(233,213,255,0.22)]"
+            className="hidden sm:block absolute left-[50.5%] -bottom-[5%] h-[86%] w-[25%] rounded-t-[48%] shadow-[0_-8px_24px_rgba(28,12,38,0.38),inset_0_8px_16px_rgba(233,213,255,0.22)]"
             style={{
               background: isDarkMode
                 ? 'radial-gradient(ellipse at 45% 20%, #6d3b8e 0%, #3d1d54 70%, #261038 100%)'
@@ -503,7 +493,47 @@ export const GalleryWall: React.FC<GalleryWallProps> = ({
           </svg>
         </div>
 
-        {/* 10. Interactive Desk Smartphone & Wax-Sealed Envelope */}
+        {/* 10. Interactive Desk Mug, Smartphone & Wax-Sealed Envelope */}
+        <motion.svg
+          viewBox="0 -32 90 122"
+          drag={!isExpanded}
+          dragSnapToOrigin
+          dragElastic={0.45}
+          dragMomentum={false}
+          dragTransition={{ bounceStiffness: 220, bounceDamping: 16 }}
+          onDragStart={() => {
+            if (mugFrontTimerRef.current !== null) {
+              window.clearTimeout(mugFrontTimerRef.current);
+              mugFrontTimerRef.current = null;
+            }
+            setIsMugFront(true);
+          }}
+          onDragEnd={() => {
+            mugFrontTimerRef.current = window.setTimeout(() => {
+              setIsMugFront(false);
+            }, 550);
+          }}
+          whileHover={isExpanded ? undefined : { scale: 1.07 }}
+          whileDrag={isExpanded ? undefined : { scale: 1.1, zIndex: 999, cursor: 'grabbing' }}
+          aria-label="Draggable coffee mug"
+          className={`pointer-events-auto absolute left-[90%] bottom-[0.5%] w-[9%] sm:left-[43.5%] sm:bottom-[0.6%] sm:w-[5.5%] overflow-visible drop-shadow-[0_10px_14px_rgba(20,10,5,0.4)] cursor-grab active:cursor-grabbing ${
+            isMugFront ? 'z-[999]' : 'z-10 sm:z-[35]'
+          }`}
+        >
+          {/* Moving Coffee Steam Wisps */}
+          <g fill="none" stroke={isDarkMode ? 'rgba(255, 240, 224, 0.55)' : 'rgba(255, 248, 238, 0.72)'} strokeWidth="2.4" strokeLinecap="round">
+            <path d="M 31 14 Q 26 2 33 -8 T 29 -26" className="coffee-steam" />
+            <path d="M 41 15 Q 47 0 39 -12 T 44 -30" className="coffee-steam" style={{ animationDelay: '1.2s' }} />
+            <path d="M 51 14 Q 46 3 53 -7 T 49 -24" className="coffee-steam" style={{ animationDelay: '2.3s' }} />
+          </g>
+
+          <path d="M 62 34 C 78 34, 78 62, 62 62" fill="none" stroke="#e6d5c1" strokeWidth="7" strokeLinecap="round" />
+          <rect x="18" y="22" width="46" height="54" rx="10" fill="#f3e5d2" />
+          <ellipse cx="41" cy="22" rx="23" ry="5" fill="#d9c3a9" />
+          <ellipse cx="41" cy="22" rx="18" ry="3.2" fill="#5c3621" opacity="0.85" />
+          <path d="M 41 48 C 33 40, 29 49, 36 52 C 30 55, 34 62, 41 54 Z" fill="#7c3aed" />
+          <path d="M 41 48 C 49 40, 53 49, 46 52 C 52 55, 48 62, 41 54 Z" fill="#8b5cf6" />
+        </motion.svg>
         <DeskHologramPhone isHidden={isExpanded} />
         {objects.find((item) => item.id === 'envelope') && (
           <DeskEnvelope
