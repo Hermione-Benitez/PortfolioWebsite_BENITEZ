@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { WallObjectConfig } from '../types/portfolio';
 
@@ -21,25 +21,61 @@ export const DeskEnvelope: React.FC<DeskEnvelopeProps> = ({
   onSelect,
 }) => {
   const [isHovered, setIsHovered] = useState(false);
+  const [isFront, setIsFront] = useState(false);
+  const isDraggingRef = useRef(false);
+  const frontTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (frontTimerRef.current !== null) {
+        window.clearTimeout(frontTimerRef.current);
+      }
+    };
+  }, []);
 
   if (isHidden || isSelected) return null;
 
   return (
-    <div
+    <motion.div
+      drag
+      dragSnapToOrigin
+      dragElastic={0.45}
+      dragMomentum={false}
+      dragTransition={{ bounceStiffness: 220, bounceDamping: 16 }}
+      whileDrag={{ scale: 1.08, zIndex: 999, cursor: 'grabbing' }}
+      onDragStart={() => {
+        if (frontTimerRef.current !== null) {
+          window.clearTimeout(frontTimerRef.current);
+          frontTimerRef.current = null;
+        }
+        isDraggingRef.current = true;
+        setIsFront(true);
+      }}
+      onDragEnd={() => {
+        window.setTimeout(() => {
+          isDraggingRef.current = false;
+        }, 80);
+        frontTimerRef.current = window.setTimeout(() => {
+          setIsFront(false);
+        }, 550);
+      }}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
-      className={`pointer-events-auto absolute left-[18%] bottom-[2%] w-[14%] sm:left-[25.5%] sm:bottom-[1.8%] sm:w-[8.2%] min-w-[44px] max-w-[128px] ${
-        isHovered ? 'z-40' : 'z-30'
+      className={`pointer-events-auto absolute left-[18%] bottom-[2%] w-[14%] sm:left-[25.5%] sm:bottom-[1.8%] sm:w-[8.2%] min-w-[44px] max-w-[128px] cursor-grab active:cursor-grabbing ${
+        isFront ? 'z-[999]' : isHovered ? 'z-40' : 'z-[35]'
       }`}
       style={{ perspective: 900 }}
     >
       <button
         type="button"
-        onClick={() => onSelect(item)}
+        onClick={() => {
+          if (isDraggingRef.current) return;
+          onSelect(item);
+        }}
         onFocus={() => setIsHovered(true)}
         onBlur={() => setIsHovered(false)}
         aria-label={item.ariaLabel}
-        className="group relative block w-full cursor-pointer border-0 bg-transparent p-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 rounded-lg"
+        className="group relative block w-full cursor-grab active:cursor-grabbing border-0 bg-transparent p-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 rounded-lg"
       >
         {/* Desk Contact Shadow */}
         <motion.div
@@ -123,6 +159,6 @@ export const DeskEnvelope: React.FC<DeskEnvelopeProps> = ({
           {isHovered ? 'Click to Open' : ''}
         </span>
       </button>
-    </div>
+    </motion.div>
   );
 };

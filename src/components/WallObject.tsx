@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { WallObjectConfig } from '../types/portfolio';
 import { WallObjectArtwork } from './WallObjectArtwork';
@@ -19,12 +19,47 @@ export const WallObject: React.FC<WallObjectProps> = ({
   onSelect,
 }) => {
   const pos = item.position[viewportSize];
+  const isDraggingRef = useRef(false);
+  const frontTimerRef = useRef<number | null>(null);
+  const [isFront, setIsFront] = useState(false);
+
+  useEffect(() => {
+    return () => {
+      if (frontTimerRef.current !== null) {
+        window.clearTimeout(frontTimerRef.current);
+      }
+    };
+  }, []);
 
   return (
     <motion.button
       type="button"
       layoutId={`wall-object-${item.id}`}
-      onClick={() => onSelect(item)}
+      drag={!isDimmed && !isSelected}
+      dragSnapToOrigin
+      dragElastic={0.45}
+      dragMomentum={false}
+      dragTransition={{ bounceStiffness: 220, bounceDamping: 16 }}
+      onDragStart={() => {
+        if (frontTimerRef.current !== null) {
+          window.clearTimeout(frontTimerRef.current);
+          frontTimerRef.current = null;
+        }
+        isDraggingRef.current = true;
+        setIsFront(true);
+      }}
+      onDragEnd={() => {
+        window.setTimeout(() => {
+          isDraggingRef.current = false;
+        }, 80);
+        frontTimerRef.current = window.setTimeout(() => {
+          setIsFront(false);
+        }, 550);
+      }}
+      onClick={() => {
+        if (isDraggingRef.current) return;
+        onSelect(item);
+      }}
       disabled={isDimmed}
       aria-label={item.ariaLabel}
       aria-expanded={isSelected}
@@ -36,8 +71,12 @@ export const WallObject: React.FC<WallObjectProps> = ({
         rotate: pos.rotate ?? 0,
       }}
       className={`group absolute ${
-        item.id === 'computer' ? 'z-30' : 'z-20'
-      } hover:z-50 focus-visible:z-50 cursor-pointer border-0 bg-transparent p-0 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 focus-visible:ring-offset-2 rounded-xl transition-[filter] duration-300 ${
+        isFront
+          ? 'z-[999]'
+          : item.id === 'computer'
+            ? 'z-[25] hover:z-[28] focus-visible:z-[28]'
+            : 'z-20 hover:z-[28] focus-visible:z-[28]'
+      } cursor-grab active:cursor-grabbing border-0 bg-transparent p-0 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 focus-visible:ring-offset-2 rounded-xl transition-[filter] duration-300 ${
         isDimmed ? 'pointer-events-none' : ''
       } ${isSelected ? 'opacity-0 pointer-events-none' : 'opacity-100'}`}
       whileHover={
@@ -46,6 +85,15 @@ export const WallObject: React.FC<WallObjectProps> = ({
           : {
               scale: 1.045,
               transition: { duration: 0.24, ease: 'easeOut' },
+            }
+      }
+      whileDrag={
+        isDimmed
+          ? undefined
+          : {
+              scale: 1.07,
+              zIndex: 999,
+              cursor: 'grabbing',
             }
       }
       whileTap={isDimmed ? undefined : { scale: 0.99 }}

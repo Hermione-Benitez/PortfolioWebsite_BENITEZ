@@ -1,4 +1,5 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
+import { motion } from 'framer-motion';
 
 interface StudioClockProps {
   className?: string;
@@ -10,12 +11,19 @@ interface StudioClockProps {
 export const StudioClock: React.FC<StudioClockProps> = ({ className = '' }) => {
   const [now, setNow] = useState<Date>(() => new Date());
   const [isHovered, setIsHovered] = useState(false);
+  const [isFront, setIsFront] = useState(false);
+  const frontTimerRef = useRef<number | null>(null);
 
   useEffect(() => {
     const timer = window.setInterval(() => {
       setNow(new Date());
     }, 1000);
-    return () => window.clearInterval(timer);
+    return () => {
+      window.clearInterval(timer);
+      if (frontTimerRef.current !== null) {
+        window.clearTimeout(frontTimerRef.current);
+      }
+    };
   }, []);
 
   const seconds = now.getSeconds();
@@ -33,10 +41,28 @@ export const StudioClock: React.FC<StudioClockProps> = ({ className = '' }) => {
   });
 
   return (
-    <div
+    <motion.div
+      drag
+      dragSnapToOrigin
+      dragElastic={0.45}
+      dragMomentum={false}
+      dragTransition={{ bounceStiffness: 220, bounceDamping: 16 }}
+      onDragStart={() => {
+        if (frontTimerRef.current !== null) {
+          window.clearTimeout(frontTimerRef.current);
+          frontTimerRef.current = null;
+        }
+        setIsFront(true);
+      }}
+      onDragEnd={() => {
+        frontTimerRef.current = window.setTimeout(() => {
+          setIsFront(false);
+        }, 550);
+      }}
+      whileDrag={{ scale: 1.08, zIndex: 999, cursor: 'grabbing' }}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
-      className={`group pointer-events-auto select-none cursor-pointer ${isHovered ? 'z-40' : ''} ${className}`}
+      className={`group pointer-events-auto select-none cursor-grab active:cursor-grabbing ${className} ${isFront ? '!z-[999]' : isHovered ? 'z-40' : ''}`}
       role="img"
       aria-label={`Stylized 3D wall clock showing local time ${timeLabel}`}
     >
@@ -141,6 +167,6 @@ export const StudioClock: React.FC<StudioClockProps> = ({ className = '' }) => {
       >
         {timeLabel}
       </div>
-    </div>
+    </motion.div>
   );
 };

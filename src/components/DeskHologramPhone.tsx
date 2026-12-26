@@ -18,7 +18,9 @@ interface DeskHologramPhoneProps {
  */
 export const DeskHologramPhone: React.FC<DeskHologramPhoneProps> = ({ isHidden = false }) => {
   const [isHovered, setIsHovered] = useState(false);
+  const [isFront, setIsFront] = useState(false);
   const closeTimerRef = useRef<number | null>(null);
+  const frontTimerRef = useRef<number | null>(null);
 
   const handleMouseEnter = () => {
     if (closeTimerRef.current !== null) {
@@ -37,13 +39,31 @@ export const DeskHologramPhone: React.FC<DeskHologramPhoneProps> = ({ isHidden =
   if (isHidden) return null;
 
   return (
-    <div
+    <motion.div
+      drag
+      dragSnapToOrigin
+      dragElastic={0.45}
+      dragMomentum={false}
+      dragTransition={{ bounceStiffness: 220, bounceDamping: 16 }}
+      onDragStart={() => {
+        if (frontTimerRef.current !== null) {
+          window.clearTimeout(frontTimerRef.current);
+          frontTimerRef.current = null;
+        }
+        setIsFront(true);
+      }}
+      onDragEnd={() => {
+        frontTimerRef.current = window.setTimeout(() => {
+          setIsFront(false);
+        }, 550);
+      }}
+      whileDrag={{ scale: 1.08, zIndex: 999, cursor: 'grabbing' }}
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
       onFocus={handleMouseEnter}
       onBlur={handleMouseLeave}
-      className={`pointer-events-auto absolute left-[2%] bottom-[2%] w-[14%] sm:left-[15.5%] sm:bottom-[1.8%] sm:w-[8.8%] min-w-[44px] max-w-[136px] ${
-        isHovered ? 'z-40' : 'z-30'
+      className={`pointer-events-auto absolute left-[2%] bottom-[2%] w-[14%] sm:left-[15.5%] sm:bottom-[1.8%] sm:w-[8.8%] min-w-[44px] max-w-[136px] cursor-grab active:cursor-grabbing ${
+        isFront ? 'z-[999]' : isHovered ? 'z-40' : 'z-[35]'
       }`}
     >
       {/* Floating Hologram Projection (only visible on hover) */}
@@ -251,6 +271,6 @@ export const DeskHologramPhone: React.FC<DeskHologramPhoneProps> = ({ isHidden =
           <ellipse cx="47" cy="56" rx="4.5" ry="2.2" fill="#252c3d" stroke="#7c879e" strokeWidth="0.7" />
         </svg>
       </button>
-    </div>
+    </motion.div>
   );
 };

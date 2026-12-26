@@ -9,4 +9,9 @@ export default defineConfig({
     outDir: 'dist',
     emptyOutDir: true,
   },
+  server: {
+    watch: {
+      ignored: ['**/PortfolioWebsite_BENITEZ/obj/**', '**/PortfolioWebsite_BENITEZ/bin/**', '**/dist/**'],
+    },
+  },
 });

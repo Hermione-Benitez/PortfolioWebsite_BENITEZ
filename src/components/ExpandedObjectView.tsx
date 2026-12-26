@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { motion } from 'framer-motion';
+import { motion, useMotionValue, useSpring } from 'framer-motion';
 import { X } from 'lucide-react';
 import { WallObjectConfig } from '../types/portfolio';
 import { WallObjectArtwork } from './WallObjectArtwork';
@@ -17,6 +17,29 @@ export const ExpandedObjectView: React.FC<ExpandedObjectViewProps> = ({
   selectedObject,
   onClose,
 }) => {
+  const rawRotateX = useMotionValue(0);
+  const rawRotateY = useMotionValue(0);
+  const rotateX = useSpring(rawRotateX, { stiffness: 240, damping: 22 });
+  const rotateY = useSpring(rawRotateY, { stiffness: 240, damping: 22 });
+
+  const handleTiltMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const px = (e.clientX - rect.left) / rect.width - 0.5;
+    const py = (e.clientY - rect.top) / rect.height - 0.5;
+    rawRotateY.set(px * 28);
+    rawRotateX.set(-py * 28);
+  };
+
+  const handleTiltLeave = () => {
+    rawRotateX.set(0);
+    rawRotateY.set(0);
+  };
+
+  useEffect(() => {
+    rawRotateX.set(0);
+    rawRotateY.set(0);
+  }, [selectedObject.id, rawRotateX, rawRotateY]);
+
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
@@ -94,11 +117,20 @@ export const ExpandedObjectView: React.FC<ExpandedObjectViewProps> = ({
               transition={{
                 layout: { type: 'spring', stiffness: 250, damping: 28 },
               }}
+              onMouseMove={handleTiltMove}
+              onMouseLeave={handleTiltLeave}
+              style={{ perspective: 900 }}
               className="relative w-44 sm:w-64 lg:w-80 max-w-full drop-shadow-[0_0_28px_rgba(196,181,253,0.48)]"
             >
               <motion.div
                 animate={{ y: [0, -6, 0] }}
                 transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut' }}
+                whileHover={{ scale: 1.05 }}
+                style={{
+                  rotateX,
+                  rotateY,
+                  transformStyle: 'preserve-3d',
+                }}
               >
                 {selectedObject.id === 'envelope' ? (
                   <a
