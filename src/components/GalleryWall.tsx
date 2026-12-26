@@ -337,36 +337,111 @@ export const GalleryWall: React.FC<GalleryWallProps> = ({
         {/* Live Ticking 3D Analog Clock (Top Right) */}
         <StudioClock className="absolute right-[4.5%] top-[12%] z-30 hidden md:block w-[8.5%] min-w-[88px] max-w-[128px]" />
 
-        {/* 6. Fairy Lights Draped Across Top */}
+        {/* 6. Realistic Warm Globe String Lights Draped Across Top (in front of room objects) */}
         <svg
-          viewBox="0 0 1440 150"
-          preserveAspectRatio="none"
-          className="pointer-events-none absolute inset-x-0 top-7 sm:top-9 h-20 sm:h-28 w-full z-10"
+          viewBox="0 0 1440 165"
+          preserveAspectRatio="xMidYMin slice"
+          className="pointer-events-none absolute inset-x-0 top-6 sm:top-8 h-24 sm:h-32 w-full z-[36] overflow-visible"
           aria-hidden="true"
         >
+          <defs>
+            <radialGradient id="edisonHalo" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stopColor={isDarkMode ? 'rgba(255, 232, 175, 0.92)' : 'rgba(255, 236, 185, 0.85)'} />
+              <stop offset="28%" stopColor={isDarkMode ? 'rgba(255, 192, 92, 0.55)' : 'rgba(255, 198, 104, 0.45)'} />
+              <stop offset="65%" stopColor="rgba(255, 162, 64, 0.14)" />
+              <stop offset="100%" stopColor="rgba(255, 150, 50, 0)" />
+            </radialGradient>
+            <radialGradient id="edisonGlass" cx="42%" cy="38%" r="58%">
+              <stop offset="0%" stopColor="#fffef8" />
+              <stop offset="32%" stopColor="#ffefb8" />
+              <stop offset="72%" stopColor="rgba(255, 198, 105, 0.72)" />
+              <stop offset="100%" stopColor="rgba(255, 172, 74, 0.42)" />
+            </radialGradient>
+            <linearGradient id="socketMetal" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stopColor="#1d1410" />
+              <stop offset="45%" stopColor="#3c2c24" />
+              <stop offset="100%" stopColor="#18100d" />
+            </linearGradient>
+          </defs>
+
+          {/* Draped dark cord + subtle top specular sheen */}
           <path
-            d="M 0 34 Q 220 88 460 38 T 940 48 T 1440 30"
+            d="M -10 24 Q 230 98 470 28 Q 715 102 960 30 Q 1205 100 1450 24"
             fill="none"
-            stroke="rgba(75, 44, 21, 0.55)"
-            strokeWidth="2.5"
+            stroke="#1e1510"
+            strokeWidth="2.4"
+            strokeLinecap="round"
           />
-          {[130, 240, 350, 470, 590, 710, 830, 950, 1070, 1200, 1310].map((cx, idx) => {
-            const cy = 48 + Math.sin(idx * 0.95) * 16;
-            const duration = 2.1 + (idx % 3) * 0.55;
-            return (
-              <g
-                key={cx}
-                className="fairy-bulb"
-                style={{
-                  animationDelay: `${(idx * 0.41) % 2.4}s`,
-                  animationDuration: `${duration}s`,
-                }}
-              >
-                <circle cx={cx} cy={cy} r="18" fill="rgba(255, 186, 92, 0.38)" />
-                <circle cx={cx} cy={cy} r="6" fill="#ffd993" />
-              </g>
-            );
-          })}
+          <path
+            d="M -10 23 Q 230 97 470 27 Q 715 101 960 29 Q 1205 99 1450 23"
+            fill="none"
+            stroke="rgba(255, 224, 175, 0.26)"
+            strokeWidth="0.8"
+            strokeLinecap="round"
+          />
+
+          {[
+            { x0: -10, y0: 24, cx: 230, cy: 98, x1: 470, y1: 28 },
+            { x0: 470, y0: 28, cx: 715, cy: 102, x1: 960, y1: 30 },
+            { x0: 960, y0: 30, cx: 1205, cy: 100, x1: 1450, y1: 24 },
+          ].flatMap((seg, segIdx) =>
+            [0.12, 0.25, 0.38, 0.5, 0.62, 0.75, 0.88].map((t, tIdx) => {
+              const mt = 1 - t;
+              const bx = mt * mt * seg.x0 + 2 * mt * t * seg.cx + t * t * seg.x1;
+              const by = mt * mt * seg.y0 + 2 * mt * t * seg.cy + t * t * seg.y1;
+              const dx = 2 * mt * (seg.cx - seg.x0) + 2 * t * (seg.x1 - seg.cx);
+              const dy = 2 * mt * (seg.cy - seg.y0) + 2 * t * (seg.y1 - seg.cy);
+              const angle = ((Math.atan2(dy, dx) * 180) / Math.PI) * 0.3;
+              const idx = segIdx * 7 + tIdx;
+              const dropLen = 6 + (idx % 3) * 4;
+              const duration = 1.9 + (idx % 4) * 0.48;
+
+              return (
+                <g
+                  key={`${segIdx}-${tIdx}`}
+                  transform={`translate(${bx.toFixed(1)}, ${by.toFixed(1)}) rotate(${angle.toFixed(1)})`}
+                >
+                  {/* Delicate hanging wire drop & miniature dark socket */}
+                  <line x1="0" y1="0" x2="0" y2={dropLen} stroke="#231812" strokeWidth="1.4" />
+                  <rect x="-2.8" y={dropLen - 1} width="5.6" height="6" rx="1.4" fill="url(#socketMetal)" />
+
+                  {/* Smaller twinkling realistic globe & filament */}
+                  <g
+                    className="fairy-bulb"
+                    style={{
+                      animationDelay: `${(idx * 0.33) % 2.4}s`,
+                      animationDuration: `${duration}s`,
+                    }}
+                  >
+                    <circle cx="0" cy={dropLen + 11.5} r={isDarkMode ? 21 : 17} fill="url(#edisonHalo)" />
+                    <circle
+                      cx="0"
+                      cy={dropLen + 11.5}
+                      r="6.2"
+                      fill="url(#edisonGlass)"
+                      stroke="rgba(255, 244, 218, 0.72)"
+                      strokeWidth="0.9"
+                    />
+                    <path
+                      d={`M -1.8 ${dropLen + 6.5} L -0.9 ${dropLen + 11} Q 0 ${dropLen + 12.2} 0.9 ${dropLen + 11} L 1.8 ${dropLen + 6.5}`}
+                      fill="none"
+                      stroke="#fff7dc"
+                      strokeWidth="0.85"
+                      strokeLinecap="round"
+                    />
+                    <circle cx="0" cy={dropLen + 11.2} r="2.4" fill="#fffdf4" opacity="0.96" />
+                    <path
+                      d={`M -3.6 ${dropLen + 9.2} A 4.2 4.2 0 0 1 -0.8 ${dropLen + 6.4}`}
+                      fill="none"
+                      stroke="rgba(255, 255, 255, 0.72)"
+                      strokeWidth="0.9"
+                      strokeLinecap="round"
+                    />
+                  </g>
+                </g>
+              );
+            })
+          )}
         </svg>
 
         {/* 7. Rounded 3D Hanging Vines */}
@@ -495,9 +570,9 @@ export const GalleryWall: React.FC<GalleryWallProps> = ({
         </div>
 
         {/* 9. Cozy Stylized 3D Foreground Elements */}
-        <motion.div
-          style={{ x: fgX, y: fgY }}
-          className="pointer-events-none absolute -inset-x-10 -bottom-2 z-10 sm:z-[35] h-[11%] sm:h-[16%]"
+        {/* Desk edge & stacked books stay locked to the table plane with the computer */}
+        <div
+          className="pointer-events-none absolute inset-x-0 bottom-0 z-10 sm:z-[35] h-[10%] sm:h-[15%]"
           aria-hidden="true"
         >
           {/* 3D Foreground desk edge */}
@@ -518,6 +593,14 @@ export const GalleryWall: React.FC<GalleryWallProps> = ({
             <rect x="8" y="42" width="110" height="17" rx="5" fill="#5e3a28" />
             <rect x="14" y="28" width="98" height="15" rx="5" fill="#8b5a3c" />
           </svg>
+        </div>
+
+        {/* Chair & flower vase keep subtle foreground parallax depth */}
+        <motion.div
+          style={{ x: fgX, y: fgY }}
+          className="pointer-events-none absolute -inset-x-10 -bottom-2 z-10 sm:z-[35] h-[11%] sm:h-[16%]"
+          aria-hidden="true"
+        >
 
           {/* Bottom-center-right rounded 3D purple chair back */}
           <div
