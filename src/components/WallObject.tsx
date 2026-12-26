@@ -19,6 +19,7 @@ export const WallObject: React.FC<WallObjectProps> = ({
   onSelect,
 }) => {
   const pos = item.position[viewportSize];
+  const isGrabbable = item.id !== 'computer' && !isDimmed && !isSelected;
   const isDraggingRef = useRef(false);
   const frontTimerRef = useRef<number | null>(null);
   const [isFront, setIsFront] = useState(false);
@@ -35,12 +36,13 @@ export const WallObject: React.FC<WallObjectProps> = ({
     <motion.button
       type="button"
       layoutId={`wall-object-${item.id}`}
-      drag={!isDimmed && !isSelected}
+      drag={isGrabbable}
       dragSnapToOrigin
       dragElastic={0.45}
       dragMomentum={false}
       dragTransition={{ bounceStiffness: 220, bounceDamping: 16 }}
       onDragStart={() => {
+        if (!isGrabbable) return;
         if (frontTimerRef.current !== null) {
           window.clearTimeout(frontTimerRef.current);
           frontTimerRef.current = null;
@@ -76,7 +78,9 @@ export const WallObject: React.FC<WallObjectProps> = ({
           : item.id === 'computer'
             ? 'z-[25] hover:z-[28] focus-visible:z-[28]'
             : 'z-20 hover:z-[28] focus-visible:z-[28]'
-      } cursor-grab active:cursor-grabbing border-0 bg-transparent p-0 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 focus-visible:ring-offset-2 rounded-xl transition-[filter] duration-300 ${
+      } ${
+        item.id === 'computer' ? 'cursor-pointer' : 'cursor-grab active:cursor-grabbing'
+      } border-0 bg-transparent p-0 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 focus-visible:ring-offset-2 rounded-xl transition-[filter] duration-300 ${
         isDimmed ? 'pointer-events-none' : ''
       } ${isSelected ? 'opacity-0 pointer-events-none' : 'opacity-100'}`}
       whileHover={
@@ -88,13 +92,13 @@ export const WallObject: React.FC<WallObjectProps> = ({
             }
       }
       whileDrag={
-        isDimmed
-          ? undefined
-          : {
+        isGrabbable
+          ? {
               scale: 1.07,
               zIndex: 999,
               cursor: 'grabbing',
             }
+          : undefined
       }
       whileTap={isDimmed ? undefined : { scale: 0.99 }}
       transition={{
