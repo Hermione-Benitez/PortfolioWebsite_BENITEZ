@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { motion } from 'framer-motion';
+import { motion, useMotionValue, useSpring } from 'framer-motion';
 import { WallObjectConfig } from '../types/portfolio';
 import { WallObject } from './WallObject';
 import { HeroIntroduction } from './HeroIntroduction';
@@ -26,6 +26,50 @@ export const GalleryWall: React.FC<GalleryWallProps> = ({
   const [isMugFront, setIsMugFront] = useState(false);
   const mugFrontTimerRef = useRef<number | null>(null);
 
+  const rawPanX = useMotionValue(0);
+  const rawPanY = useMotionValue(0);
+  const rawRotY = useMotionValue(0);
+  const rawRotX = useMotionValue(0);
+  const rawFgX = useMotionValue(0);
+  const rawFgY = useMotionValue(0);
+
+  const springCfg = { stiffness: 120, damping: 20, mass: 0.7 };
+  const panX = useSpring(rawPanX, springCfg);
+  const panY = useSpring(rawPanY, springCfg);
+  const rotY = useSpring(rawRotY, springCfg);
+  const rotX = useSpring(rawRotX, springCfg);
+  const fgX = useSpring(rawFgX, springCfg);
+  const fgY = useSpring(rawFgY, springCfg);
+
+  const resetParallax = () => {
+    rawPanX.set(0);
+    rawPanY.set(0);
+    rawRotY.set(0);
+    rawRotX.set(0);
+    rawFgX.set(0);
+    rawFgY.set(0);
+  };
+
+  const handleRoomMouseMove = (e: React.MouseEvent<HTMLElement>) => {
+    if (isExpanded) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    const nx = (e.clientX - rect.left) / rect.width - 0.5;
+    const ny = (e.clientY - rect.top) / rect.height - 0.5;
+
+    rawPanX.set(-nx * 64);
+    rawPanY.set(-ny * 24);
+    rawRotY.set(nx * 6.5);
+    rawRotX.set(-ny * 3.2);
+    rawFgX.set(-nx * 36);
+    rawFgY.set(-ny * 12);
+  };
+
+  useEffect(() => {
+    if (isExpanded) {
+      resetParallax();
+    }
+  }, [isExpanded]);
+
   useEffect(() => {
     return () => {
       if (mugFrontTimerRef.current !== null) {
@@ -39,12 +83,23 @@ export const GalleryWall: React.FC<GalleryWallProps> = ({
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ duration: 0.7, ease: 'easeOut' }}
+      onMouseMove={handleRoomMouseMove}
+      onMouseLeave={resetParallax}
+      style={{ perspective: 1400 }}
       className="relative h-screen w-screen overflow-hidden select-none"
     >
-      {/* Background 3D Room Layer — blurs and dims smoothly when an object is expanded */}
-      <div
-        className={`studio-3d-stage relative h-full w-full transition-all duration-500 ease-out ${
-          isExpanded ? 'scale-[1.02] blur-md brightness-[0.58]' : 'scale-100 blur-0 brightness-100'
+      {/* Background 3D Room Layer — blurs, dims, and gently pans with cursor */}
+      <motion.div
+        style={{
+          x: panX,
+          y: panY,
+          rotateY: rotY,
+          rotateX: rotX,
+          scale: isExpanded ? 1.09 : 1.07,
+          transformStyle: 'preserve-3d',
+        }}
+        className={`studio-3d-stage relative h-full w-full transition-[filter] duration-500 ease-out ${
+          isExpanded ? 'blur-md brightness-[0.58]' : 'blur-0 brightness-100'
         }`}
       >
         {/* 1. Rich Sunset Golden-Hour Stylized 3D Plaster Wall */}
@@ -440,7 +495,11 @@ export const GalleryWall: React.FC<GalleryWallProps> = ({
         </div>
 
         {/* 9. Cozy Stylized 3D Foreground Elements */}
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 sm:z-[35] h-[10%] sm:h-[15%]" aria-hidden="true">
+        <motion.div
+          style={{ x: fgX, y: fgY }}
+          className="pointer-events-none absolute -inset-x-10 -bottom-2 z-10 sm:z-[35] h-[11%] sm:h-[16%]"
+          aria-hidden="true"
+        >
           {/* 3D Foreground desk edge */}
           <div
             className="wood-grain absolute inset-x-0 bottom-0 h-[55%] sm:h-[34%] border-t-2 border-[#c88d5e]/70 shadow-[0_-4px_16px_rgba(20,10,5,0.3)]"
@@ -491,7 +550,7 @@ export const GalleryWall: React.FC<GalleryWallProps> = ({
             ))}
             <rect x="74" y="88" width="42" height="52" rx="10" fill="rgba(235, 225, 215, 0.72)" />
           </svg>
-        </div>
+        </motion.div>
 
         {/* 10. Interactive Desk Mug, Smartphone & Wax-Sealed Envelope */}
         <motion.svg
@@ -626,7 +685,7 @@ export const GalleryWall: React.FC<GalleryWallProps> = ({
 
         {/* 12. Subtle Film Grain Overlay */}
         <div className="film-grain fixed inset-0 z-30" aria-hidden="true" />
-      </div>
+      </motion.div>
     </motion.main>
   );
 };
