@@ -30,7 +30,8 @@ export const WallObject: React.FC<WallObjectProps> = ({
       aria-expanded={isSelected}
       style={{
         left: pos.left,
-        top: pos.top,
+        top: pos.bottom ? undefined : pos.top,
+        bottom: pos.bottom,
         width: pos.width,
         rotate: pos.rotate ?? 0,
       }}

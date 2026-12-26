@@ -481,7 +481,7 @@ export const WallObjectArtwork: React.FC<WallObjectArtworkProps> = ({
 
     case 'certificates':
       return (
-        <svg viewBox="0 0 326 160" className={`w-full h-auto ${depthShadow} ${className}`} aria-hidden="true">
+        <svg viewBox="0 0 180 142" className={`w-full h-auto ${depthShadow} ${className}`} aria-hidden="true">
           {/* 3D Certificate Frame */}
           <rect x="10" y="14" width="164" height="122" rx="6" fill="#462511" />
           <rect x="6" y="10" width="164" height="122" rx="6" fill="#7d4f2d" />
@@ -497,40 +497,35 @@ export const WallObjectArtwork: React.FC<WallObjectArtworkProps> = ({
           <line x1="52" y1="82" x2="124" y2="82" stroke="#cbb89d" strokeWidth="2.4" strokeLinecap="round" />
           <circle cx="104" cy="100" r="11" fill="#e0a841" />
           <path d="M 122 92 L 122 117 L 128 112 L 134 117 L 134 92 Z" fill="#7c3aed" />
-
-          {/* 3D Framed Gold Medal */}
-          <rect x="208" y="14" width="106" height="126" rx="6" fill="#462511" />
-          <rect x="204" y="10" width="106" height="126" rx="6" fill="#7d4f2d" />
-          <rect x="213" y="19" width="88" height="108" rx="3" fill="#f7ede0" />
-          <path d="M 234 19 L 252 68 L 262 68 L 280 19" fill="none" stroke="#7c3aed" strokeWidth="11" strokeLinecap="round" />
-          <circle cx="258" cy="86" r="20" fill="rgba(34,18,10,0.28)" />
-          <circle cx="257" cy="84" r="20" fill="#e6b042" />
-          <path d="M257 73 L260.5 81 L269 81 L262 86 L264.5 94 L257 89 L249.5 94 L252 86 L245 81 L253.5 81 Z" fill="#fef3c7" />
         </svg>
       );
 
     case 'artwork':
       return (
-        <svg viewBox="0 0 186 216" className={`w-full h-auto ${depthShadow} ${className}`} aria-hidden="true">
-          {/* 3D Extruded Wooden Portrait Frame */}
-          <rect x="12" y="12" width="164" height="194" rx="8" fill="#462511" />
-          <rect x="8" y="8" width="164" height="194" rx="8" fill="#7d4f2d" />
-          {/* Cream Mat */}
-          <rect x="18" y="18" width="144" height="174" rx="4" fill="#fbf2e6" />
-          {/* Hermione Portrait */}
+        <svg viewBox="0 0 200 200" className={`w-full h-auto ${depthShadow} ${className}`} aria-hidden="true">
+          <defs>
+            <clipPath id="hermioneCircleClip">
+              <circle cx="100" cy="100" r="66" />
+            </clipPath>
+          </defs>
+          {/* 3D Extruded Circular Wooden Frame */}
+          <circle cx="104" cy="104" r="88" fill="#462511" />
+          <circle cx="100" cy="100" r="88" fill="#7d4f2d" stroke="#9b663f" strokeWidth="2.5" />
+          {/* Warm Brown Mat Background */}
+          <circle cx="100" cy="100" r="76" fill="#4e2d18" stroke="#3b2010" strokeWidth="2" />
+          {/* Circular Hermione Portrait */}
           <image
             href="/images/hermisolo.webp"
-            x="26"
-            y="26"
-            width="128"
-            height="142"
+            x="34"
+            y="34"
+            width="132"
+            height="132"
             preserveAspectRatio="xMidYMid slice"
+            clipPath="url(#hermioneCircleClip)"
           />
-          {/* Subtle Glass Specular Sheen */}
-          <path d="M 26 26 L 106 26 L 26 116 Z" fill="rgba(255,255,255,0.12)" />
-          <text x="90" y="183" textAnchor="middle" fill="#4a3325" fontSize="9.5" fontFamily="serif" fontStyle="italic" fontWeight="600">
-            About Hermione
-          </text>
+          {/* Inner Portrait Rim & Subtle Glass Specular Sheen */}
+          <circle cx="100" cy="100" r="66" fill="none" stroke="#c89b6e" strokeWidth="2" opacity="0.75" />
+          <path d="M 44 68 A 66 66 0 0 1 136 44" fill="none" stroke="rgba(255,245,230,0.22)" strokeWidth="4" strokeLinecap="round" />
         </svg>
       );
 

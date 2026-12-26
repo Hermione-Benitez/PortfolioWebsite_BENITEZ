@@ -5,6 +5,8 @@ import { WallObjectConfig } from '../types/portfolio';
 import { WallObjectArtwork } from './WallObjectArtwork';
 import { ObjectInformationPanel } from './ObjectInformationPanel';
 import { OpenBookViewer } from './OpenBookViewer';
+import { ComputerMonitorViewer } from './ComputerMonitorViewer';
+import { CertificatesViewer } from './CertificatesViewer';
 
 interface ExpandedObjectViewProps {
   selectedObject: WallObjectConfig;
@@ -57,9 +59,13 @@ export const ExpandedObjectView: React.FC<ExpandedObjectViewProps> = ({
         <X className="h-5 w-5" />
       </motion.button>
 
-      {/* Open Book Spread for book-* objects, or Two-Column Presentation for other objects */}
+      {/* Open Book Spread for book-* objects, Monitor Zoom for computer, Certificate Paper for certificates, or Two-Column Presentation */}
       {selectedObject.id.startsWith('book-') ? (
         <OpenBookViewer selectedObject={selectedObject} />
+      ) : selectedObject.id === 'computer' ? (
+        <ComputerMonitorViewer selectedObject={selectedObject} />
+      ) : selectedObject.id === 'certificates' ? (
+        <CertificatesViewer selectedObject={selectedObject} />
       ) : (
         <div className="relative z-40 mx-auto flex w-full max-w-6xl flex-col lg:flex-row items-center justify-between gap-6 lg:gap-10">
           {/* Left Column: Selected Object Centerpiece (~45-50%) */}
@@ -94,7 +100,23 @@ export const ExpandedObjectView: React.FC<ExpandedObjectViewProps> = ({
                 animate={{ y: [0, -6, 0] }}
                 transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut' }}
               >
-                <WallObjectArtwork id={selectedObject.id} isExpanded />
+                {selectedObject.id === 'envelope' ? (
+                  <a
+                    href="/images/resumepdf.pdf"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    title="Open full Resume PDF"
+                    className="group relative block overflow-hidden rounded-2xl border-2 border-violet-300/45 bg-white/95 p-1.5 shadow-[0_20px_50px_rgba(12,6,24,0.65)] transition-transform duration-300 hover:scale-[1.02]"
+                  >
+                    <img
+                      src="/images/resume.webp"
+                      alt="Hermione Benitez Resume"
+                      className="max-h-[64vh] w-full rounded-xl object-contain"
+                    />
+                  </a>
+                ) : (
+                  <WallObjectArtwork id={selectedObject.id} isExpanded />
+                )}
               </motion.div>
             </motion.div>
           </div>

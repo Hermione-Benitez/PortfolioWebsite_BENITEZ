@@ -13,7 +13,7 @@ export const WALL_OBJECTS: WallObjectConfig[] = [
     position: {
       desktop: { left: '12%', top: '12.5%', width: '11.5%', rotate: 0 },
       tablet: { left: '8%', top: '14%', width: '14%', rotate: 0 },
-      mobile: { left: '6%', top: '12%', width: '24%', rotate: 0 },
+      mobile: { left: '4%', top: '36%', width: '19%', rotate: 0 },
     },
     highlights: [
       { label: 'Core Passions', value: 'Listening to Music, Singing & Dancing' },
@@ -34,7 +34,7 @@ export const WALL_OBJECTS: WallObjectConfig[] = [
     position: {
       desktop: { left: '25.5%', top: '15.5%', width: '8.5%', rotate: 0 },
       tablet: { left: '24%', top: '16%', width: '10.5%', rotate: 0 },
-      mobile: { left: '35%', top: '13%', width: '19%', rotate: 0 },
+      mobile: { left: '26%', top: '37%', width: '15%', rotate: 0 },
     },
     highlights: [
       { label: 'Performing Arts', value: 'Singing & Dancing' },
@@ -55,7 +55,7 @@ export const WALL_OBJECTS: WallObjectConfig[] = [
     position: {
       desktop: { left: '9.5%', top: '39%', width: '5.2%', rotate: -4 },
       tablet: { left: '6%', top: '38.5%', width: '6%', rotate: -4 },
-      mobile: { left: '5%', top: '34%', width: '11%', rotate: -3 },
+      mobile: { left: '4%', top: '50.5%', width: '11%', rotate: -3 },
     },
     experiences: [
       {
@@ -82,7 +82,7 @@ export const WALL_OBJECTS: WallObjectConfig[] = [
     position: {
       desktop: { left: '15.2%', top: '39.8%', width: '5.2%', rotate: 2 },
       tablet: { left: '12.5%', top: '39.3%', width: '6%', rotate: 2 },
-      mobile: { left: '17%', top: '34.6%', width: '11%', rotate: 2 },
+      mobile: { left: '16%', top: '51%', width: '11%', rotate: 2 },
     },
     experiences: [
       {
@@ -109,7 +109,7 @@ export const WALL_OBJECTS: WallObjectConfig[] = [
     position: {
       desktop: { left: '20.9%', top: '39.5%', width: '5.2%', rotate: -2 },
       tablet: { left: '19%', top: '39%', width: '6%', rotate: -2 },
-      mobile: { left: '29%', top: '34.4%', width: '11%', rotate: -2 },
+      mobile: { left: '28%', top: '50.8%', width: '11%', rotate: -2 },
     },
     experiences: [
       {
@@ -136,7 +136,7 @@ export const WALL_OBJECTS: WallObjectConfig[] = [
     position: {
       desktop: { left: '26.6%', top: '38.8%', width: '5.2%', rotate: 4 },
       tablet: { left: '25.5%', top: '38.5%', width: '6%', rotate: 4 },
-      mobile: { left: '41%', top: '34%', width: '11%', rotate: 3 },
+      mobile: { left: '40%', top: '50.5%', width: '11%', rotate: 3 },
     },
     experiences: [
       {
@@ -192,7 +192,7 @@ export const WALL_OBJECTS: WallObjectConfig[] = [
     position: {
       desktop: { left: '61%', top: '11%', width: '9.5%', rotate: 0 },
       tablet: { left: '59%', top: '12%', width: '11.5%', rotate: 0 },
-      mobile: { left: '58%', top: '32%', width: '34%', rotate: 0 },
+      mobile: { left: '45%', top: '35.5%', width: '22%', rotate: 0 },
     },
     aboutFacts: [
       { label: 'Origin', value: 'October 25, 2005 • Quezon City, Philippines' },
@@ -217,9 +217,9 @@ export const WALL_OBJECTS: WallObjectConfig[] = [
       'A consistent honor student since junior high school through college, Hermione pairs academic excellence with active participation in creative committees, tech assemblies, and hackathon initiatives.',
     ariaLabel: 'Explore Certificates and Awards — Achievements',
     position: {
-      desktop: { left: '61.5%', top: '37%', width: '25.5%', rotate: 0 },
-      tablet: { left: '60%', top: '37%', width: '25%', rotate: 0 },
-      mobile: { left: '60%', top: '13%', width: '33%', rotate: 0 },
+      desktop: { left: '73.5%', top: '13%', width: '11.5%', rotate: 0 },
+      tablet: { left: '73%', top: '13.5%', width: '12%', rotate: 0 },
+      mobile: { left: '71%', top: '36.5%', width: '24%', rotate: 0 },
     },
     experiences: [
       {
@@ -475,7 +475,7 @@ export const WALL_OBJECTS: WallObjectConfig[] = [
     position: {
       desktop: { left: '11%', top: '55.5%', width: '13.5%', rotate: 0 },
       tablet: { left: '8%', top: '54%', width: '15%', rotate: 0 },
-      mobile: { left: '54%', top: '52%', width: '30%', rotate: 0 },
+      mobile: { left: '55%', top: '51%', width: '22%', rotate: 0 },
     },
     mediaReel: {
       title: 'Sample Work: “Sa Loob ng Utak ni Juana”',
@@ -504,7 +504,7 @@ export const WALL_OBJECTS: WallObjectConfig[] = [
     position: {
       desktop: { left: '29.5%', top: '50.5%', width: '28%', rotate: 0 },
       tablet: { left: '30%', top: '51%', width: '25%', rotate: 0 },
-      mobile: { left: '36%', top: '66%', width: '36%', rotate: 0 },
+      mobile: { left: '34%', top: '74%', bottom: '1.5%', width: '56%', rotate: 0 },
     },
     tags: [
       'UI/UX Design',
@@ -607,7 +607,7 @@ export const WALL_OBJECTS: WallObjectConfig[] = [
     position: {
       desktop: { left: '88.5%', top: '50%', width: '9%', rotate: 0 },
       tablet: { left: '86%', top: '48%', width: '10.5%', rotate: 0 },
-      mobile: { left: '75%', top: '49%', width: '20%', rotate: 0 },
+      mobile: { left: '80%', top: '49.5%', width: '16%', rotate: 0 },
     },
     highlights: [
       { label: 'Deadline Driven', value: 'Consistently delivers creative and technical tasks on or before due dates' },

@@ -54,6 +54,7 @@ export interface WallObjectPosition {
   desktop: {
     left: string;
     top: string;
+    bottom?: string;
     width: string;
     rotate?: number;
   };
@@ -61,6 +62,7 @@ export interface WallObjectPosition {
   tablet: {
     left: string;
     top: string;
+    bottom?: string;
     width: string;
     rotate?: number;
   };
@@ -68,6 +70,7 @@ export interface WallObjectPosition {
   mobile: {
     left: string;
     top: string;
+    bottom?: string;
     width: string;
     rotate?: number;
   };

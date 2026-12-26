@@ -1,11 +1,13 @@
-import React from 'react';
-import { Moon, Sun } from 'lucide-react';
+import React, { useState } from 'react';
+import { Menu, Moon, Sun, Volume2, VolumeX, X } from 'lucide-react';
 import { NavSectionKey, WallObjectId } from '../types/portfolio';
 
 interface NavigationBarProps {
   activeNav: NavSectionKey;
   isDarkMode: boolean;
+  isAudioPlaying: boolean;
   onToggleTheme: () => void;
+  onToggleAudio: () => void;
   onSelectHome: () => void;
   onSelectObjectById: (id: WallObjectId) => void;
 }
@@ -21,10 +23,22 @@ const NAV_LINKS: { key: NavSectionKey; label: string; targetId?: WallObjectId }[
 export const NavigationBar: React.FC<NavigationBarProps> = ({
   activeNav,
   isDarkMode,
+  isAudioPlaying,
   onToggleTheme,
+  onToggleAudio,
   onSelectHome,
   onSelectObjectById,
 }) => {
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+
+  const handleNavClick = (link: { key: NavSectionKey; targetId?: WallObjectId }) => {
+    if (link.key === 'home') {
+      onSelectHome();
+    } else if (link.targetId) {
+      onSelectObjectById(link.targetId);
+    }
+    setIsMobileMenuOpen(false);
+  };
   return (
     <header className="pointer-events-none fixed inset-x-0 top-2.5 sm:top-3 z-50 px-3 sm:px-6 lg:px-8">
       <nav
@@ -55,8 +69,8 @@ export const NavigationBar: React.FC<NavigationBarProps> = ({
           </span>
         </button>
 
-        {/* Nav Links + Theme Toggle */}
-        <div className="flex items-center gap-3 sm:gap-7">
+          {/* Nav Links + Controls */}
+        <div className="flex items-center gap-2 sm:gap-5">
           <ul className="hidden md:flex items-center gap-7 list-none m-0 p-0">
             {NAV_LINKS.map((link) => {
               const isActive = activeNav === link.key;
@@ -64,13 +78,7 @@ export const NavigationBar: React.FC<NavigationBarProps> = ({
                 <li key={link.key}>
                   <button
                     type="button"
-                    onClick={() => {
-                      if (link.key === 'home') {
-                        onSelectHome();
-                      } else if (link.targetId) {
-                        onSelectObjectById(link.targetId);
-                      }
-                    }}
+                    onClick={() => handleNavClick(link)}
                     className={`font-serif-display relative border-0 bg-transparent px-1 py-0.5 text-[15px] font-medium tracking-wide cursor-pointer transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-300 rounded ${
                       isActive ? 'text-white' : 'text-[#f5eae0]/85 hover:text-white'
                     }`}
@@ -87,35 +95,82 @@ export const NavigationBar: React.FC<NavigationBarProps> = ({
             })}
           </ul>
 
-          {/* Mobile compact nav pills */}
-          <div className="flex md:hidden items-center gap-2">
+          <div className="flex items-center gap-1.5 sm:gap-2">
             <button
               type="button"
-              onClick={() => onSelectObjectById('book-graphic-design')}
-              className="rounded-full border border-violet-300/30 bg-violet-500/20 px-2.5 py-1 text-xs font-medium text-[#fdf6ee]"
+              onClick={onToggleAudio}
+              aria-label={isAudioPlaying ? 'Mute countryside ambient audio' : 'Play countryside afternoon ambient audio'}
+              title={isAudioPlaying ? 'Countryside Audio: On' : 'Play Countryside Afternoon Audio'}
+              className={`inline-flex h-7 w-7 items-center justify-center rounded-full border cursor-pointer transition-all duration-250 focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-300 ${
+                isAudioPlaying
+                  ? 'border-amber-200/60 bg-amber-400/25 text-amber-100 shadow-[0_0_10px_rgba(251,191,36,0.35)]'
+                  : 'border-violet-200/30 bg-white/10 text-[#fdf6ee] hover:bg-violet-500/35 hover:border-violet-300/60'
+              }`}
             >
-              Works
+              {isAudioPlaying ? <Volume2 className="h-3.5 w-3.5" /> : <VolumeX className="h-3.5 w-3.5 opacity-80" />}
             </button>
+
             <button
               type="button"
-              onClick={() => onSelectObjectById('envelope')}
-              className="rounded-full border border-violet-300/30 bg-violet-500/20 px-2.5 py-1 text-xs font-medium text-[#fdf6ee]"
+              onClick={onToggleTheme}
+              aria-label={isDarkMode ? 'Switch to golden-hour light mode' : 'Switch to cozy evening dark mode'}
+              title={isDarkMode ? 'Golden Hour Mode' : 'Evening Studio Mode'}
+              className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-violet-200/30 bg-white/10 text-[#fdf6ee] cursor-pointer transition-all duration-250 hover:bg-violet-500/35 hover:border-violet-300/60 focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-300"
             >
-              Contact
+              {isDarkMode ? <Sun className="h-3.5 w-3.5 text-amber-200" /> : <Moon className="h-3.5 w-3.5 text-violet-100" />}
+            </button>
+
+            {/* Mobile Menu Toggle Button */}
+            <button
+              type="button"
+              onClick={() => setIsMobileMenuOpen((prev) => !prev)}
+              aria-label={isMobileMenuOpen ? 'Close views menu' : 'Open views menu'}
+              aria-expanded={isMobileMenuOpen}
+              className="md:hidden inline-flex h-7 w-7 items-center justify-center rounded-full border border-violet-200/35 bg-violet-500/25 text-[#fdf6ee] cursor-pointer transition-all duration-200 hover:bg-violet-500/45 focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-300"
+            >
+              {isMobileMenuOpen ? <X className="h-3.5 w-3.5" /> : <Menu className="h-3.5 w-3.5" />}
             </button>
           </div>
-
-          <button
-            type="button"
-            onClick={onToggleTheme}
-            aria-label={isDarkMode ? 'Switch to golden-hour light mode' : 'Switch to cozy evening dark mode'}
-            title={isDarkMode ? 'Golden Hour Mode' : 'Evening Studio Mode'}
-            className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-violet-200/30 bg-white/10 text-[#fdf6ee] cursor-pointer transition-all duration-250 hover:bg-violet-500/35 hover:border-violet-300/60 focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-300"
-          >
-            {isDarkMode ? <Sun className="h-3.5 w-3.5 text-amber-200" /> : <Moon className="h-3.5 w-3.5 text-violet-100" />}
-          </button>
         </div>
       </nav>
+
+      {/* Mobile Dropdown Menu for Each View */}
+      {isMobileMenuOpen && (
+        <div
+          className="pointer-events-auto md:hidden mx-auto mt-2 max-w-[1380px] rounded-2xl border p-2.5 backdrop-blur-xl shadow-2xl"
+          style={{
+            backgroundColor: 'rgba(34, 20, 30, 0.92)',
+            borderColor: 'rgba(216, 191, 255, 0.32)',
+          }}
+        >
+          <div className="grid grid-cols-2 gap-1.5">
+            {NAV_LINKS.map((link) => {
+              const isActive = activeNav === link.key;
+              return (
+                <button
+                  key={link.key}
+                  type="button"
+                  onClick={() => handleNavClick(link)}
+                  className={`rounded-xl px-3 py-2 text-left text-xs font-semibold tracking-wide transition-colors cursor-pointer ${
+                    isActive
+                      ? 'bg-violet-500/35 text-white border border-violet-300/45'
+                      : 'bg-white/5 text-[#f5eae0]/90 hover:bg-white/10'
+                  }`}
+                >
+                  {link.label}
+                </button>
+              );
+            })}
+            <button
+              type="button"
+              onClick={() => handleNavClick({ key: 'home', targetId: 'certificates' })}
+              className="rounded-xl bg-white/5 px-3 py-2 text-left text-xs font-semibold tracking-wide text-[#f5eae0]/90 hover:bg-white/10 cursor-pointer"
+            >
+              Certificates
+            </button>
+          </div>
+        </div>
+      )}
     </header>
   );
 };

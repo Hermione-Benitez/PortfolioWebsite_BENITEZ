@@ -9,6 +9,7 @@ interface StudioClockProps {
  */
 export const StudioClock: React.FC<StudioClockProps> = ({ className = '' }) => {
   const [now, setNow] = useState<Date>(() => new Date());
+  const [isHovered, setIsHovered] = useState(false);
 
   useEffect(() => {
     const timer = window.setInterval(() => {
@@ -33,13 +34,15 @@ export const StudioClock: React.FC<StudioClockProps> = ({ className = '' }) => {
 
   return (
     <div
-      className={`pointer-events-none select-none ${className}`}
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
+      className={`group pointer-events-auto select-none cursor-pointer ${isHovered ? 'z-40' : ''} ${className}`}
       role="img"
       aria-label={`Stylized 3D wall clock showing local time ${timeLabel}`}
     >
       <svg
         viewBox="0 0 168 168"
-        className="w-full h-auto drop-shadow-[6px_14px_18px_rgba(32,14,10,0.42)]"
+        className="w-full h-auto drop-shadow-[6px_14px_18px_rgba(32,14,10,0.42)] transition-transform duration-200 group-hover:scale-105"
       >
         <defs>
           <radialGradient id="clock3dFace" cx="40%" cy="32%" r="68%">
@@ -128,6 +131,16 @@ export const StudioClock: React.FC<StudioClockProps> = ({ className = '' }) => {
         <circle cx="82" cy="82" r="5" fill="#3a2114" />
         <circle cx="81" cy="81" r="2.2" fill="#e9d5ff" />
       </svg>
+
+      {/* Digitalized Live Time Readout on Hover */}
+      <div
+        className={`pointer-events-none absolute left-1/2 z-50 -translate-x-1/2 whitespace-nowrap rounded-full border border-amber-200/55 bg-[#23152a]/95 px-2.5 py-0.5 font-mono text-[11px] font-semibold tracking-wider text-amber-100 shadow-[0_6px_18px_rgba(16,8,24,0.5)] backdrop-blur-md transition-all duration-200 ${
+          isHovered ? '-bottom-7 opacity-100' : '-bottom-6 opacity-0'
+        }`}
+        aria-hidden="true"
+      >
+        {timeLabel}
+      </div>
     </div>
   );
 };

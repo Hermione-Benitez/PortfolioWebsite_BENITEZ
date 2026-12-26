@@ -36,6 +36,7 @@ export const OpenBookViewer: React.FC<OpenBookViewerProps> = ({
   const works = selectedObject.galleryWorks ?? [];
   const totalPages = works.length;
   const [pageIndex, setPageIndex] = useState(0);
+  const [outgoingWork, setOutgoingWork] = useState<GalleryWorkItem | null>(null);
   const [direction, setDirection] = useState(1);
   const [flipCount, setFlipCount] = useState(0);
   const [isFlipping, setIsFlipping] = useState(false);
@@ -48,11 +49,12 @@ export const OpenBookViewer: React.FC<OpenBookViewerProps> = ({
     if (isFlipping || totalPages <= 1) return;
     const wrapped = (nextIdx + totalPages) % totalPages;
     if (wrapped === pageIndex) return;
+    setOutgoingWork(works[pageIndex] ?? null);
     setDirection(dir ?? (nextIdx > pageIndex ? 1 : -1));
     setFlipCount((c) => c + 1);
     setIsFlipping(true);
     setPageIndex(wrapped);
-    window.setTimeout(() => setIsFlipping(false), 620);
+    window.setTimeout(() => setIsFlipping(false), 680);
   };
 
   useEffect(() => {
@@ -117,33 +119,47 @@ export const OpenBookViewer: React.FC<OpenBookViewerProps> = ({
                     key={`flip-sheet-${flipCount}`}
                     initial={{ rotateY: direction > 0 ? 0 : -180 }}
                     animate={{ rotateY: direction > 0 ? -180 : 0 }}
-                    exit={{ opacity: 0 }}
-                    transition={{ duration: 0.58, ease: [0.38, 0.05, 0.22, 1] }}
+                    exit={{ opacity: 0, transition: { duration: 0.12 } }}
+                    transition={{ duration: 0.65, ease: [0.42, 0.0, 0.22, 1] }}
                     style={{
                       transformOrigin: 'left center',
                       transformStyle: 'preserve-3d',
+                      transformPerspective: 1400,
                     }}
-                    className="pointer-events-none hidden md:block absolute inset-y-0 left-1/2 z-40 w-1/2"
+                    className="pointer-events-none absolute inset-y-0 left-0 w-full md:left-1/2 md:w-1/2 z-40"
                     aria-hidden="true"
                   >
-                    {/* Front of turning page */}
+                    {/* Front of turning page (outgoing right page lifting off) */}
                     <div
                       style={{ backfaceVisibility: 'hidden' }}
-                      className="absolute inset-0 rounded-r-lg border border-[#cbb292] bg-gradient-to-r from-[#ecd8b8] via-[#fdf5e6] to-[#f4e4ca] shadow-[-10px_4px_24px_rgba(45,24,12,0.28)]"
+                      className="absolute inset-0 flex flex-col justify-between rounded-r-lg border border-[#bda482] bg-gradient-to-r from-[#e5cea9] via-[#fcf3e1] to-[#f2dfc0] p-6 shadow-[-14px_6px_28px_rgba(38,18,8,0.34)]"
                     >
-                      <div className="p-6 space-y-3 opacity-35">
-                        <div className="h-3 w-28 rounded bg-[#8b5a34]/30" />
-                        <div className="h-4 w-44 rounded bg-[#8b5a34]/25" />
-                        <div className="h-24 w-full rounded bg-[#8b5a34]/15" />
+                      <div className="flex items-center justify-between border-b border-[#8b5a34]/15 pb-3 text-[10px] font-bold uppercase tracking-wider text-[#7e6352]">
+                        <span>{(outgoingWork ?? currentWork).category}</span>
+                        <span className="font-serif-display italic normal-case">Turning page...</span>
                       </div>
+                      <div className="my-auto space-y-3">
+                        <p className="font-serif-display text-2xl font-bold italic text-[#2d1e17]/80">
+                          {(outgoingWork ?? currentWork).title}
+                        </p>
+                        <div className="h-px w-16 bg-[#8b5a34]/25" />
+                        <p className="line-clamp-4 text-sm text-[#5c4334]/75">
+                          {(outgoingWork ?? currentWork).description}
+                        </p>
+                      </div>
+                      <div className="h-2 w-full rounded-full bg-gradient-to-r from-[#8b5a34]/15 to-transparent" />
                     </div>
-                    {/* Back of turning page (visible after crossing 90deg) */}
+                    {/* Back of turning page (incoming left plate landing) */}
                     <div
                       style={{ backfaceVisibility: 'hidden', transform: 'rotateY(180deg)' }}
-                      className="absolute inset-0 rounded-l-lg border border-[#cbb292] bg-gradient-to-l from-[#ecd8b8] via-[#fdf5e6] to-[#f4e4ca] shadow-[10px_4px_24px_rgba(45,24,12,0.28)]"
+                      className="absolute inset-0 flex flex-col items-center justify-center rounded-l-lg border border-[#bda482] bg-gradient-to-l from-[#e5cea9] via-[#fcf3e1] to-[#f2dfc0] p-6 shadow-[14px_6px_28px_rgba(38,18,8,0.34)]"
                     >
-                      <div className="p-6 flex h-full items-center justify-center opacity-25">
-                        <div className="h-44 w-40 rounded-lg border-2 border-[#8b5a34]/30 bg-[#8b5a34]/10" />
+                      <div className="w-full max-w-[260px] overflow-hidden rounded-lg border-2 border-[#cbb292] bg-[#1e1326] p-2 shadow-md">
+                        <img
+                          src={(direction > 0 ? currentWork : outgoingWork ?? currentWork).image}
+                          alt=""
+                          className="h-48 w-full object-contain opacity-90"
+                        />
                       </div>
                     </div>
                   </motion.div>

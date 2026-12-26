@@ -5,6 +5,8 @@ import { NavSectionKey, WallObjectConfig, WallObjectId } from '../types/portfoli
 import { NavigationBar } from './NavigationBar';
 import { GalleryWall } from './GalleryWall';
 import { ExpandedObjectView } from './ExpandedObjectView';
+import { CursorTrail } from './CursorTrail';
+import { countrysideAudio } from '../utils/countrysideAudio';
 
 function getViewportSize(): 'desktop' | 'tablet' | 'mobile' {
   if (typeof window === 'undefined') return 'desktop';
@@ -16,7 +18,24 @@ function getViewportSize(): 'desktop' | 'tablet' | 'mobile' {
 export const PortfolioHome: React.FC = () => {
   const [selectedObject, setSelectedObject] = useState<WallObjectConfig | null>(null);
   const [isDarkMode, setIsDarkMode] = useState<boolean>(false);
+  const [isAudioPlaying, setIsAudioPlaying] = useState<boolean>(false);
   const [viewportSize, setViewportSize] = useState<'desktop' | 'tablet' | 'mobile'>(getViewportSize);
+
+  useEffect(() => {
+    return () => {
+      countrysideAudio.stop();
+    };
+  }, []);
+
+  const handleToggleAudio = async () => {
+    if (isAudioPlaying) {
+      countrysideAudio.stop();
+      setIsAudioPlaying(false);
+    } else {
+      await countrysideAudio.start();
+      setIsAudioPlaying(true);
+    }
+  };
 
   useEffect(() => {
     const handleResize = () => setViewportSize(getViewportSize());
@@ -44,7 +63,9 @@ export const PortfolioHome: React.FC = () => {
           <NavigationBar
             activeNav={activeNav}
             isDarkMode={isDarkMode}
+            isAudioPlaying={isAudioPlaying}
             onToggleTheme={() => setIsDarkMode((prev) => !prev)}
+            onToggleAudio={handleToggleAudio}
             onSelectHome={() => setSelectedObject(null)}
             onSelectObjectById={handleSelectObjectById}
           />
@@ -66,6 +87,8 @@ export const PortfolioHome: React.FC = () => {
               />
             )}
           </AnimatePresence>
+
+          <CursorTrail />
         </div>
       </LayoutGroup>
     </MotionConfig>
